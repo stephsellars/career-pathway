@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Career & Security+ Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* Header */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 32px;
+    margin-bottom: 48px;
+  }
+
+  .header-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header-tag::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 60%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+
+  .header-sub {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 560px;
+  }
+
+  .header-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-val {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Nav tabs */
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    padding-bottom: 0;
+    scrollbar-width: none;
+  }
+
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    background: none;
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+    position: relative;
+    white-space: nowrap;
+    transition: color 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .tab-btn.active {
+    color: var(--accent);
+  }
+
+  .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .tab-btn:hover:not(.active) { color: var(--text); }
+
+  /* Sections */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* Phase cards */
+  .phase {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    background: var(--surface);
+    transition: border-color 0.2s;
+  }
+
+  .phase:hover { border-color: rgba(0,212,255,0.3); }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .phase-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--bg);
+    background: var(--accent);
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .phase-num.green { background: var(--accent3); }
+  .phase-num.purple { background: var(--accent2); }
+  .phase-num.amber { background: var(--warn); }
+  .phase-num.red { background: var(--danger); }
+
+  .phase-title-block { flex: 1; }
+
+  .phase-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .phase-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .phase-meta span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  .badge-cyan { background: rgba(0,212,255,0.15); color: var(--accent); border: 1px solid rgba(0,212,255,0.2); }
+  .badge-green { background: rgba(16,185,129,0.15); color: var(--accent3); border: 1px solid rgba(16,185,129,0.2); }
+  .badge-purple { background: rgba(124,58,237,0.15); color: #a78bfa; border: 1px solid rgba(124,58,237,0.2); }
+  .badge-amber { background: rgba(245,158,11,0.15); color: var(--warn); border: 1px solid rgba(245,158,11,0.2); }
+
+  .chevron {
+    color: var(--muted);
+    transition: transform 0.25s;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .phase.open .chevron { transform: rotate(180deg); }
+
+  .phase-body {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .phase.open .phase-body { display: block; }
+
+  /* Weekly grid */
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .week-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    position: relative;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .week-card:hover {
+    border-color: rgba(0,212,255,0.25);
+    transform: translateY(-2px);
+  }
+
+  .week-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .week-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .task-list li {
+    font-size: 12px;
+    color: #94a3b8;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.4;
+    font-family: var(--mono);
+  }
+
+  .task-list li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .task-list li.green::before { color: var(--accent3); }
+  .task-list li.purple::before { color: #a78bfa; }
+
+  .resource-tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent3);
+    background: rgba(16,185,129,0.1);
+    border: 1px solid rgba(16,185,129,0.2);
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  /* Milestone marker */
+  .milestone {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(90deg, rgba(0,212,255,0.08), transparent);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .milestone.green { background: linear-gradient(90deg, rgba(16,185,129,0.08), transparent); border-color: var(--accent3); }
+  .milestone.purple { background: linear-gradient(90deg, rgba(124,58,237,0.08), transparent); border-color: #a78bfa; }
+  .milestone.amber { background: linear-gradient(90deg, rgba(245,158,11,0.08), transparent); border-color: var(--warn); }
+
+  /* Domain breakdown */
+  .domain-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .domain-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .domain-name {
+    font-size: 13px;
+    font-weight: 600;
+    width: 320px;
+    flex-shrink: 0;
+  }
+
+  .domain-bar-track {
+    flex: 1;
+    height: 8px;
+    background: var(--surface2);
+    border-radius: 100px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .domain-bar-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width 1s ease;
+  }
+
+  .domain-pct {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    width: 36px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* Resources */
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .resource-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+
+  .resource-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  .resource-card p {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .resource-card .cost {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .cost.free { color: var(--accent3); }
+  .cost.paid { color: var(--warn); }
+
+  /* Timeline overview */
+  .timeline-overview {
+    display: flex;
+    gap: 0;
+    margin: 24px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .tl-seg {
+    flex: 1;
+    padding: 14px 12px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    position: relative;
+  }
+
+  .tl-seg .tl-months { font-family: var(--mono); font-size: 10px; opacity: 0.7; margin-bottom: 4px; }
+  .tl-seg .tl-name { font-size: 12px; font-weight: 700; }
+  .tl-seg:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 20%; bottom: 20%;
+    width: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .tl-seg.blue { background: rgba(0,212,255,0.12); color: var(--accent); }
+  .tl-seg.green { background: rgba(16,185,129,0.12); color: var(--accent3); }
+  .tl-seg.purple { background: rgba(124,58,237,0.12); color: #a78bfa; }
+  .tl-seg.amber { background: rgba(245,158,11,0.12); color: var(--warn); }
+  .tl-seg.red { background: rgba(239,68,68,0.12); color: #f87171; }
+
+  /* Progress tracker */
+  .tracker-section { margin-top: 20px; }
+
+  .tracker-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: var(--mono);
+    margin-bottom: 14px;
+  }
+
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .check-item:hover { border-color: rgba(0,212,255,0.3); }
+  .check-item.done { border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.04); }
+
+  .check-box {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    transition: all 0.2s;
+  }
+
+  .check-item.done .check-box {
+    background: var(--accent3);
+    border-color: var(--accent3);
+    color: var(--bg);
+  }
+
+  .check-text { flex: 1; }
+  .check-text strong { font-size: 13px; font-weight: 600; display: block; margin-bottom: 2px; }
+  .check-text span { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+
+  .check-item.done .check-text strong { color: var(--muted); text-decoration: line-through; }
+
+  /* Progress bar at top */
+  .progress-bar-wrap {
+    margin: 20px 0 32px;
+  }
+
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  #progress-pct { color: var(--accent); font-weight: 600; }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  #progress-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* Info box */
+  .info-box {
+    background: rgba(0,212,255,0.05);
+    border: 1px solid rgba(0,212,255,0.15);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 20px;
+    font-size: 13px;
+    color: #94a3b8;
+    font-family: var(--mono);
+    line-height: 1.6;
+  }
+
+  .info-box strong { color: var(--accent); }
+
+  /* Exam info */
+  .exam-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .exam-fact {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .exam-fact-val {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--accent);
+    font-family: var(--mono);
+    margin-bottom: 4px;
+  }
+
+  .exam-fact-label {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  section h2 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+
+  section > p {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: var(--mono);
+    line-height: 1.6;
+    margin-bottom: 4px;
+  }
+
+  .section-divider {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin: 32px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .domain-name { width: 160px; font-size: 11px; }
+    .timeline-overview { flex-direction: column; }
+    .tl-seg:not(:last-child)::after { display: none; }
+    h1 { font-size: 32px; }
+    .header-stats { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <header>
+    <div class="header-tag">Career Roadmap 2026</div>
+    <h1>Your Path to<br>Cybersecurity + Data</h1>
+    <p class="header-sub">A comprehensive ~18-month study plan combining CompTIA Security+ SY0-701 certification with data engineering skills — built for 5–10 hrs/week with Python as your foundation.</p>
+    <div class="header-stats">
+      <div class="stat">
+        <span class="stat-val">18mo</span>
+        <span class="stat-label">Total Timeline</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val">5–10h</span>
+        <span class="stat-label">Per Week</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val">~$95K</span>
+        <span class="stat-label">Starting Salary</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val">0</span>
+        <span class="stat-label">Degree Needed</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav class="nav-tabs" role="tablist">
+    <button class="tab-btn active" onclick="switchTab('overview', this)">Overview</button>
+    <button class="tab-btn" onclick="switchTab('phase1', this)">Phase 1: Foundations</button>
+    <button class="tab-btn" onclick="switchTab('phase2', this)">Phase 2: Security+</button>
+    <button class="tab-btn" onclick="switchTab('phase3', this)">Phase 3: Data Eng.</button>
+    <button class="tab-btn" onclick="switchTab('phase4', this)">Phase 4: Career</button>
+    <button class="tab-btn" onclick="switchTab('resources', this)">Resources</button>
+    <button class="tab-btn" onclick="switchTab('tracker', this)">Progress Tracker</button>
+  </nav>
+
+  <!-- ═══ OVERVIEW ═══ -->
+  <section class="section active" id="tab-overview">
+    <h2>Your Roadmap at a Glance</h2>
+    <p>Each phase builds on the last. Security+ runs through Phase 2, data engineering skills accelerate from Phase 3.</p>
+
+    <div class="timeline-overview">
+      <div class="tl-seg blue">
+        <div class="tl-months">Months 1–3</div>
+        <div class="tl-name">⚡ Foundations</div>
+      </div>
+      <div class="tl-seg green">
+        <div class="tl-months">Months 4–8</div>
+        <div class="tl-name">🔐 Security+</div>
+      </div>
+      <div class="tl-seg purple">
+        <div class="tl-months">Months 9–14</div>
+        <div class="tl-name">🗄️ Data Eng.</div>
+      </div>
+      <div class="tl-seg amber">
+        <div class="tl-months">Months 15–18</div>
+        <div class="tl-name">💼 Career Launch</div>
+      </div>
+    </div>
+
+    <div class="section-divider">Security+ Exam Breakdown</div>
+
+    <div class="exam-facts">
+      <div class="exam-fact"><div class="exam-fact-val">90</div><div class="exam-fact-label">Max Questions</div></div>
+      <div class="exam-fact"><div class="exam-fact-val">90m</div><div class="exam-fact-label">Time Limit</div></div>
+      <div class="exam-fact"><div class="exam-fact-val">750</div><div class="exam-fact-label">Passing Score /900</div></div>
+      <div class="exam-fact"><div class="exam-fact-val">3yr</div><div class="exam-fact-label">Cert Valid</div></div>
+    </div>
+
+    <div class="section-divider">SY0-701 Domain Weights</div>
+
+    <div class="domain-grid">
+      <div class="domain-row">
+        <div class="domain-name">🛡️ Security Operations</div>
+        <div class="domain-bar-track"><div class="domain-bar-fill" style="width:28%"></div></div>
+        <div class="domain-pct">28%</div>
+      </div>
+      <div class="domain-row">
+        <div class="domain-name">⚠️ Threats, Vulnerabilities & Mitigations</div>
+        <div class="domain-bar-track"><div class="domain-bar-fill" style="width:22%"></div></div>
+        <div class="domain-pct">22%</div>
+      </div>
+      <div class="domain-row">
+        <div class="domain-name">📋 Program Management & Oversight</div>
+        <div class="domain-bar-track"><div class="domain-bar-fill" style="width:20%"></div></div>
+        <div class="domain-pct">20%</div>
+      </div>
+      <div class="domain-row">
+        <div class="domain-name">🏗️ Security Architecture</div>
+        <div class="domain-bar-track"><div class="domain-bar-fill" style="width:18%"></div></div>
+        <div class="domain-pct">18%</div>
+      </div>
+      <div class="domain-row">
+        <div class="domain-name">📚 General Security Concepts</div>
+        <div class="domain-bar-track"><div class="domain-bar-fill" style="width:12%"></div></div>
+        <div class="domain-pct">12%</div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>Your Python advantage:</strong> Python is used throughout this plan — for security scripting, data pipeline automation, and portfolio projects. Your existing knowledge cuts 2–3 months off a typical beginner timeline. Above-average computer knowledge means networking concepts (TCP/IP, DNS, SSH) will click faster than most.
+    </div>
+  </section>
+
+  <!-- ═══ PHASE 1 ═══ -->
+  <section class="section" id="tab-phase1">
+    <h2>Phase 1: Foundations</h2>
+    <p>Months 1–3 · ~7hrs/week · Build the base that every other skill rests on</p>
+
+    <div class="section-divider">Month 1 — Networking & Linux</div>
+
+    <div class="phase open">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <div class="phase-num">1</div>
+        <div class="phase-title-block">
+          <div class="phase-title">Networking Fundamentals</div>
+          <div class="phase-meta">
+            <span>📅 Weeks 1–2</span>
+            <span class="badge badge-cyan">Security+ prereq</span>
+            <span class="badge badge-purple">Data Eng. prereq</span>
+          </div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="phase-body">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:8px;font-family:var(--mono)">Even with good computer knowledge, formalizing these concepts pays dividends on the Security+ exam and in any remote tech role.</p>
+        <div class="week-grid">
+          <div class="week-card">
+            <div class="week-label">Week 1</div>
+            <div class="week-title">TCP/IP, OSI Model & Protocols</div>
+            <ul class="task-list">
+              <li>OSI 7-layer model — know what happens at each layer</li>
+              <li>TCP vs UDP — differences and use cases</li>
+              <li>IPv4 / IPv6, subnetting basics, CIDR notation</li>
+              <li>Common ports: 22(SSH), 80(HTTP), 443(HTTPS), 3389(RDP)</li>
+              <li>DNS, DHCP, ARP — how name resolution works</li>
+            </ul>
+            <span class="resource-tag">🎬 Professor Messer (free YouTube)</span>
+          </div>
+          <div class="week-card">
+            <div class="week-label">Week 2</div>
+            <div class="week-title">Network Devices & Traffic Analysis</div>
+            <ul class="task-list">
+              <li>Routers, switches, firewalls, load balancers</li>
+              <li>VLANs, NAT, PAT concepts</li>
+              <li>Install Wireshark — capture & analyze real packets</li>
+              <li>Understand a 3-way TCP handshake in Wireshark</li>
+              <li>VPN types: SSL, IPsec, split tunneling</li>
+            </ul>
+            <span class="resource-tag">🛠️ Wireshark (free download)</span>
+          </div>
+        </div>
+        <div class="milestone">🎯 Milestone: Can explain how data travels from browser to server and back</div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <div class="phase-num green">2</div>
+        <div class="phase-title-block">
+          <div class="phase-title">Linux & Command Line Mastery</div>
+          <div class="phase-meta">
+            <span>📅 Weeks 3–4</span>
+            <span class="badge badge-green">Essential for both paths</span>
+          </div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="phase-body">
+        <div class="week-grid">
+          <div class="week-card">
+            <div class="week-label">Week 3</div>
+            <div class="week-title">Linux Core Commands</div>
+            <ul class="task-list">
+              <li class="green">File system navigation: ls, cd, find, locate</li>
+              <li class="green">File ops: cp, mv, rm, chmod, chown</li>
+              <li class="green">Text processing: grep, awk, sed, cat, tail</li>
+              <li class="green">Process management: ps, kill, top, htop</li>
+              <li class="green">Install Ubuntu in VirtualBox (free)</li>
+            </ul>
+            <span class="resource-tag">🐧 OverTheWire: Bandit (free)</span>
+          </div>
+          <div class="week-card">
+            <div class="week-label">Week 4</div>
+            <div class="week-title">Linux Permissions & Services</div>
+            <ul class="task-list">
+              <li class="green">Users & groups, sudo, /etc/passwd</li>
+              <li class="green">systemd, cron jobs, log files (/var/log)</li>
+              <li class="green">SSH setup: key-based auth, config file</li>
+              <li class="green">Firewall: ufw / iptables basics</li>
+              <li class="green">Package management: apt, pip</li>
+            </ul>
+            <span class="resource-tag">📘 Linux Journey (free)</span>
+          </div>
+        </div>
+        <div class="milestone green">🎯 Milestone: Comfortable navigating, managing users, and running services in Linux terminal</div>
+      </div>
+    </div>
+
+    <div class="section-divider">Months 2–3 — Cryptography & Python Security</div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <div class="phase-num purple">3</div>
+        <div class="phase-title-block">
+          <div class="phase-title">Cryptography & PKI</div>
+          <div class="phase-meta">
+            <span>📅 Weeks 5–7</span>
+            <span class="badge badge-cyan">High Security+ weight</span>
+          </div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="phase-body">
+        <div class="week-grid">
+          <div class="week-card">
+            <div class="week-label">Weeks 5–6</div>
+            <div class="week-title">Encryption Fundamentals</div>
+            <ul class="task-list">
+              <li class="purple">Symmetric vs Asymmetric encryption</li>
+              <li class="purple">AES, RSA, ECC — when each is used</li>
+              <li class="purple">Hashing: SHA-256, MD5 (and why MD5 is broken)</li>
+              <li class="purple">Digital signatures and certificates</li>
+              <li class="purple">TLS handshake step-by-step</li>
+              <li class="purple">PKI: CAs, certificate chains, revocation</li>
+            </ul>
+          </div>
+          <div class="week-card">
+            <div class="week-label">Week 7</div>
+            <div class="week-title">Python Crypto Projects</div>
+            <ul class="task-list">
+              <li class="purple">Use Python's hashlib to hash files</li>
+              <li class="purple">Generate RSA key pairs with cryptography lib</li>
+              <li class="purple">Build a simple password strength checker</li>
+              <li class="purple">Implement HMAC for message integrity</li>
+            </ul>
+            <span class="resource-tag">🐍 pip install cryptography</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <div class="phase-num amber">4</div>
+        <div class="phase-title-block">
+          <div class="phase-title">Python for Security & Automation</div>
+          <div class="phase-meta">
+            <span>📅 Weeks 8–12</span>
+            <span class="badge badge-amber">Leverages your Python knowledge</span>
+          </div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="phase-body">
+        <div class="week-grid">
+          <div class="week-card">
+            <div class="week-label">Weeks 8–9</div>
+            <div class="week-title">Network Scripting</div>
+            <ul class="task-list">
+              <li>Port scanner with socket library</li>
+              <li>Banner grabbing script</li>
+              <li>Log file parser (extract IPs, analyze patterns)</li>
+              <li>Automate SSH connections with Paramiko</li>
+            </ul>
+          </div>
+          <div class="week-card">
+            <div class="week-label">Weeks 10–12</div>
+            <div class="week-title">Security Tools & APIs</div>
+            <ul class="task-list">
+              <li>Requests library — interact with REST APIs</li>
+              <li>Build a VirusTotal file checker (free API)</li>
+              <li>Parse and analyze Apache/nginx access logs</li>
+              <li>Automate file integrity monitoring</li>
+              <li>Intro to Scapy for packet crafting</li>
+            </ul>
+            <span class="resource-tag">📚 Black Hat Python (book)</span>
+          </div>
+        </div>
+        <div class="milestone amber">🎯 Milestone: 3+ Python security tools in your GitHub portfolio</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PHASE 2 ═══ -->
+  <section class="section" id="tab-phase2">
+    <h2>Phase 2: CompTIA Security+ SY0-701</h2>
+    <p>Months 4–8 · Structured domain study + hands-on labs → Exam Day</p>
+
+    <div class="info-box" style="margin-top:20px;margin-bottom:0">
+      <strong>Exam target:</strong> Schedule your exam for ~month 8. Passing score is <strong>750/900</strong>. At 5–10 hrs/week across 5 months, you'll have ~180–300 hours of prep — well above the recommended 120 hours. Aim for <strong>85%+</strong> on practice exams before booking.
+    </div>
+
+    <div class="section-divider">Domain 1 — General Security Concepts (12%)</div>
+
+    <div class="phase open">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <div class="phase-num">1</div>
+        <div class="phase-title-block">
+          <div class="phase-title">CIA Triad, Control Types & Risk Framework</div>
+          <div class="phase-meta">
+            <span>📅 Month 4, Weeks 1–2</span>
+            <span class="badge badge-cyan">12% of exam</span>
+          </div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="phase-body">
+        <div class="week-grid">
+          <div class="week-card">
+            <div class="week-label">Core Concepts</div>
+            <div class="week-title">CIA Triad & Security Models</div>
+            <ul class="task-list">
+              <li>Confidentiality, Integrity, Availability — and threats to each</li>
+              <li>Authentication, Authorization, Accounting (AAA)</li>
+              <li>Non-repudiation — what it means and examples</li>
+              <li>Zero Trust architecture principles</li>
+              <li>Gap analysis and security posture assessment</li>
+            </ul>
+          </div>
+          <div class="week-card">
+            <div class="week-label">Control Types</div>
+            <div class="week-title">Security Controls Framework</div>
+            <ul class="task-list">
+              <li>Preventive, Detective, Corrective, Deterrent</li>
+              <li>Technical vs Administrative vs Physical controls</li>
+              <li>Compensating controls and defense in depth</li>
+              <li>Change management and security impact</li>
+            </ul>
+            <span class="resource-tag">📝 Build a control-chooser cheat sheet</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider">Domain 2 — Threats, Vulnerabilities & Mitigations (22%)</div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <div class="phase-num green">2</div>
+        <div class="phase-title-block">
+          <div class="phase-title">Threat Actors, Malware & Social Engineering</div>
+          <div class="phase-meta">
+            <span>📅 Month 4–5</span>
+            <span class="badge badge-green">22% — Highest priority after Ops</span>
+          </div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="phase-body">
+        <div class="week-grid">
+          <div class="week-card">
+            <div class="week-label">Threat Landscape</div>
+            <div class="week-title">Actors, Vectors & Intelligence</div>
+            <ul class="task-list">
+              <li class="green">Nation-state, hacktivist, insider threat, script kiddie</li>
+              <li class="green">APTs (Advanced Persistent Threats)</li>
+              <li class="green">OSINT, threat feeds, dark web intel</li>
+              <li class="green">MITRE ATT&CK framework basics</li>
+              <li class="green">Supply chain attacks (SolarWinds case study)</li>
+            </ul>
+          </div>
+          <div class="week-card">
+            <div class="week-label">Attack Types</div>
+            <div class="week-title">Malware & Social Engineering</div>
+            <ul class="task-list">
+              <li class="green">Ransomware, Trojans, Rootkits, Worms, Spyware</li>
+              <li class="green">Phishing, Spear phishing, Vishing, Smishing, Whaling</li>
+              <li class="green">AI-driven phishing (new in SY0-701)</li>
+              <li class="green">SQL injection, XSS, Buffer overflow</li>
+              <li class="green">Zero-day vulnerabilities and patch management</li>
+            </ul>
+            <span class="resource-tag">🎮 TryHackMe: Pre-Security path</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider">Domain 3 — Security Architecture (18%)</div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <div class="phase-num purple">3</div>
+        <div class="phase-title-block">
+          <div class="phase-title">Cloud Security, Zero Trust & Network Design</div>
+          <div class="phase-meta">
+            <span>📅 Month 5–6</span>
+            <span class="badge badge-purple">18% · Heavy cloud focus in SY0-701</span>
+          </div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="phase-body">
+        <div class="week-grid">
+          <div class="week-card">
+            <div class="week-label">Cloud & Hybrid</div>
+            <div class="week-title">Cloud Security Architecture</div>
+            <ul class="task-list">
+              <li class="purple">IaaS, PaaS, SaaS — shared responsibility model</li>
+              <li class="purple">Public, Private, Hybrid cloud tradeoffs</li>
+              <li class="purple">CASB, SASE, SD-WAN concepts</li>
+              <li class="purple">Container security (Docker basics)</li>
+              <li class="purple">Serverless and microservices security</li>
+            </ul>
+          </div>
+          <div class="week-card">
+            <div class="week-label">Network Design</div>
+            <div class="week-title">Secure Network Architectures</div>
+            <ul class="task-list">
+              <li class="purple">DMZ design, network segmentation</li>
+              <li class="purple">Zero Trust — never trust, always verify</li>
+              <li class="purple">Identity and Access Management (IAM)</li>
+              <li class="purple">MFA types: TOTP, hardware keys, biometrics</li>
+              <li class="purple">Secure protocols: SFTP, HTTPS, FTPS, SNMPv3</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider">Domain 4 — Security Operations (28% — HIGHEST WEIGHT)</div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <div class="phase-num red">4</div>
+        <div class="phase-title-block">
+          <div class="phase-title">Incident Response, Log Analysis & Forensics</div>
+          <div class="phase-meta">
+            <span>📅 Month 6–7</span>
+            <span class="badge badge-amber">28% — Spend MOST time here</span>
+          </div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="phase-body">
+        <div class="week-grid">
+          <div class="week-card">
+            <div class="week-label">Incident Response</div>
+            <div class="week-title">IR Lifecycle & Playbooks</div>
+            <ul class="task-list">
+              <li>Preparation → Identification → Containment → Eradication → Recovery → Lessons Learned</li>
+              <li>SIEM tools: Splunk, Microsoft Sentinel basics</li>
+              <li>Log analysis: Windows Event Logs, syslog</li>
+              <li>Indicators of Compromise (IOCs)</li>
+              <li>Threat hunting proactively</li>
+            </ul>
+          </div>
+          <div class="week-card">
+            <div class="week-label">Forensics & Operations</div>
+            <div class="week-title">Digital Forensics & Monitoring</div>
+            <ul class="task-list">
+              <li>Chain of custody, evidence preservation</li>
+              <li>Memory forensics basics, disk imaging</li>
+              <li>Vulnerability scanning: Nessus, OpenVAS</li>
+              <li>Penetration testing phases (your Python scripts help here)</li>
+              <li>EDR, NDR, XDR tool concepts</li>
+            </ul>
+            <span class="resource-tag">🔬 Splunk Free Training</span>
+          </div>
+        </div>
+        <div class="milestone">🎯 Milestone: Complete a TryHackMe SOC Level 1 learning path</div>
+      </div>
+    </div>
+
+    <div class="section-divider">Domain 5 — Program Management & Oversight (20%)</div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <div class="phase-num amber">5</div>
+        <div class="phase-title-block">
+          <div class="phase-title">Governance, Risk, Compliance & Privacy</div>
+          <div class="phase-meta">
+            <span>📅 Month 7</span>
+            <span class="badge badge-amber">20% · Often underestimated</span>
+          </div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="phase-body">
+        <div class="week-grid">
+          <div class="week-card">
+            <div class="week-label">Frameworks & Compliance</div>
+            <div class="week-title">Regulatory Landscape</div>
+            <ul class="task-list">
+              <li>NIST CSF, ISO 27001, SOC 2 basics</li>
+              <li>HIPAA (healthcare), PCI-DSS (payments), GDPR (privacy)</li>
+              <li>Risk assessment: likelihood × impact matrix</li>
+              <li>Risk appetite, tolerance, and acceptance</li>
+              <li>Data classification: public, internal, confidential, restricted</li>
+            </ul>
+          </div>
+          <div class="week-card">
+            <div class="week-label">Vendor & Privacy</div>
+            <div class="week-title">Third-Party & Data Privacy</div>
+            <ul class="task-list">
+              <li>Vendor risk assessments, third-party audits</li>
+              <li>SLAs, MOUs, NDAs — legal agreements</li>
+              <li>Data retention and destruction policies</li>
+              <li>Privacy by design principles</li>
+              <li>Right to be forgotten (GDPR Art. 17)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider">Month 8 — Exam Prep Sprint</div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <div class="phase-num">6</div>
+        <div class="phase-title-block">
+          <div class="phase-title">Full Practice Exam Blitz + Weak Area Drilling</div>
+          <div class="phase-meta">
+            <span>📅 Month 8 · 4 weeks</span>
+            <span class="badge badge-cyan">Exam Day Goal: 85%+ on practice tests</span>
+          </div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="phase-body">
+        <div class="week-grid">
+          <div class="week-card">
+            <div class="week-label">Weeks 1–2</div>
+            <div class="week-title">Full-Length Timed Practice Exams</div>
+            <ul class="task-list">
+              <li>Take 2 full practice exams under timed conditions</li>
+              <li>Review every wrong answer — understand WHY</li>
+              <li>Focus extra time on Security Operations (28%)</li>
+              <li>Drill Performance-Based Questions (PBQs)</li>
+            </ul>
+            <span class="resource-tag">✅ Jason Dion's Udemy tests (highly rated)</span>
+          </div>
+          <div class="week-card">
+            <div class="week-label">Weeks 3–4</div>
+            <div class="week-title">Final Review & Exam Day</div>
+            <ul class="task-list">
+              <li>Flashcard review of acronyms and definitions</li>
+              <li>2 more full practice exams — target 85%+</li>
+              <li>Review cryptography algorithms cheat sheet</li>
+              <li>Book exam online (OnVUE) or at test center</li>
+              <li>Day before: rest, review notes only, no new material</li>
+            </ul>
+          </div>
+        </div>
+        <div class="milestone">🏆 MILESTONE: Security+ SY0-701 Certified — Add to LinkedIn immediately</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PHASE 3 ═══ -->
+  <section class="section" id="tab-phase3">
+    <h2>Phase 3: Data Engineering</h2>
+    <p>Months 9–14 · SQL, cloud pipelines, and real projects that get you hired</p>
+
+    <div class="phase open">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <div class="phase-num">1</div>
+        <div class="phase-title-block">
+          <div class="phase-title">SQL — Deep & Practical</div>
+          <div class="phase-meta">
+            <span>📅 Months 9–10</span>
+            <span class="badge badge-cyan">#1 most-tested data engineering skill</span>
+          </div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="phase-body">
+        <div class="week-grid">
+          <div class="week-card">
+            <div class="week-label">Month 9</div>
+            <div class="week-title">SQL Foundations → Intermediate</div>
+            <ul class="task-list">
+              <li>SELECT, WHERE, GROUP BY, ORDER BY, HAVING</li>
+              <li>JOINs: INNER, LEFT, RIGHT, FULL, CROSS</li>
+              <li>Subqueries, CTEs (WITH clauses)</li>
+              <li>Window functions: ROW_NUMBER, RANK, PARTITION BY</li>
+              <li>Indexes, query optimization basics</li>
+            </ul>
+            <span class="resource-tag">🎓 Mode SQL Tutorial (free)</span>
+          </div>
+          <div class="week-card">
+            <div class="week-label">Month 10</div>
+            <div class="week-title">Advanced SQL & Database Design</div>
+            <ul class="task-list">
+              <li>Stored procedures, triggers, views</li>
+              <li>Database normalization (1NF, 2NF, 3NF)</li>
+              <li>Star vs Snowflake schema (data warehousing)</li>
+              <li>PostgreSQL and BigQuery hands-on</li>
+              <li>EXPLAIN ANALYZE — reading query plans</li>
+            </ul>
+            <span class="resource-tag">🐘 PostgreSQL (free) + pgAdmin</span>
+          </div>
+        </div>
+        <div class="milestone">🎯 Milestone: Complete 50+ LeetCode SQL problems (easy → medium)</div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <div class="phase-num green">2</div>
+        <div class="phase-title-block">
+          <div class="phase-title">Cloud Platforms & Data Storage</div>
+          <div class="phase-meta">
+            <span>📅 Month 11</span>
+            <span class="badge badge-green">AWS or GCP — pick one</span>
+          </div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="phase-body">
+        <div class="week-grid">
+          <div class="week-card">
+            <div class="week-label">Cloud Fundamentals</div>
+            <div class="week-title">AWS or GCP Basics</div>
+            <ul class="task-list">
+              <li class="green">IAM: users, roles, policies (security overlap!)</li>
+              <li class="green">S3 / GCS — object storage, buckets, lifecycle</li>
+              <li class="green">EC2 / Compute Engine — spin up a VM</li>
+              <li class="green">RDS / Cloud SQL — managed databases</li>
+              <li class="green">Lambda / Cloud Functions — serverless basics</li>
+            </ul>
+            <span class="resource-tag">☁️ AWS Free Tier — 12 months free</span>
+          </div>
+          <div class="week-card">
+            <div class="week-label">Data Services</div>
+            <div class="week-title">Cloud Data Tools</div>
+            <ul class="task-list">
+              <li class="green">BigQuery (GCP) or Redshift (AWS) — data warehouses</li>
+              <li class="green">Glue (AWS) or Dataflow (GCP) — ETL services</li>
+              <li class="green">CloudWatch / Cloud Logging — monitoring</li>
+              <li class="green">Cost management — avoid surprise bills</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <div class="phase-num purple">3</div>
+        <div class="phase-title-block">
+          <div class="phase-title">Pipeline Tools: dbt, Airflow & Spark</div>
+          <div class="phase-meta">
+            <span>📅 Months 12–13</span>
+            <span class="badge badge-purple">Core data engineering stack</span>
+          </div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="phase-body">
+        <div class="week-grid">
+          <div class="week-card">
+            <div class="week-label">Month 12</div>
+            <div class="week-title">dbt (data build tool)</div>
+            <ul class="task-list">
+              <li class="purple">dbt models, sources, and refs</li>
+              <li class="purple">Incremental models and partitioning</li>
+              <li class="purple">Testing with dbt: schema tests, custom tests</li>
+              <li class="purple">Documentation generation</li>
+              <li class="purple">Deploy a dbt project against BigQuery/Postgres</li>
+            </ul>
+            <span class="resource-tag">🧪 dbt Learn (free courses)</span>
+          </div>
+          <div class="week-card">
+            <div class="week-label">Month 13</div>
+            <div class="week-title">Apache Airflow & Spark</div>
+            <ul class="task-list">
+              <li class="purple">DAGs, operators, sensors in Airflow</li>
+              <li class="purple">Schedule and monitor data pipelines</li>
+              <li class="purple">PySpark basics — distributed data processing</li>
+              <li class="purple">Reading/writing Parquet, CSV, JSON at scale</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <div class="phase-num amber">4</div>
+        <div class="phase-title-block">
+          <div class="phase-title">Capstone Project — Build a Full Pipeline</div>
+          <div class="phase-meta">
+            <span>📅 Month 14</span>
+            <span class="badge badge-amber">Portfolio centerpiece</span>
+          </div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="phase-body">
+        <div class="week-grid">
+          <div class="week-card">
+            <div class="week-label">Project Idea</div>
+            <div class="week-title">End-to-End Data Pipeline</div>
+            <ul class="task-list">
+              <li>Ingest a public API (weather, crypto, Reddit, etc.)</li>
+              <li>Store raw data in S3 or GCS</li>
+              <li>Transform with Python/dbt into clean tables</li>
+              <li>Schedule with Airflow to run daily</li>
+              <li>Visualize in Looker Studio or Metabase</li>
+              <li>Document on GitHub with a professional README</li>
+            </ul>
+          </div>
+          <div class="week-card">
+            <div class="week-label">Security Angle</div>
+            <div class="week-title">Security Log Analytics Pipeline</div>
+            <ul class="task-list">
+              <li>Ingest system/auth logs (combines both skills!)</li>
+              <li>Parse with Python, store in PostgreSQL</li>
+              <li>Build anomaly detection queries in dbt</li>
+              <li>Dashboard showing failed logins, unusual activity</li>
+              <li>Unique project that bridges BOTH career paths</li>
+            </ul>
+            <span class="resource-tag">⭐ Recommended — stands out to employers</span>
+          </div>
+        </div>
+        <div class="milestone purple">🎯 Milestone: GitHub with 5+ projects including capstone pipeline</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PHASE 4 ═══ -->
+  <section class="section" id="tab-phase4">
+    <h2>Phase 4: Career Launch</h2>
+    <p>Months 15–18 · Job applications, networking, interview prep, and first role</p>
+
+    <div class="phase open">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <div class="phase-num">1</div>
+        <div class="phase-title-block">
+          <div class="phase-title">Build Your Professional Presence</div>
+          <div class="phase-meta"><span>📅 Month 15</span><span class="badge badge-cyan">Foundation before applying</span></div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="phase-body">
+        <div class="week-grid">
+          <div class="week-card">
+            <div class="week-label">LinkedIn & GitHub</div>
+            <div class="week-title">Online Presence Overhaul</div>
+            <ul class="task-list">
+              <li>LinkedIn: Security+ cert, Python skills, projects listed</li>
+              <li>GitHub: Clean repos with READMEs, contribution graph active</li>
+              <li>Pin your top 3–4 projects on GitHub profile</li>
+              <li>Write 1–2 short posts on LinkedIn about what you learned</li>
+              <li>Target keywords: "data engineer", "security analyst", "Python"</li>
+            </ul>
+          </div>
+          <div class="week-card">
+            <div class="week-label">Resume</div>
+            <div class="week-title">ATS-Optimized Resume</div>
+            <ul class="task-list">
+              <li>One page, clean format, quantify everything</li>
+              <li>Skills section: Python, SQL, Security+, AWS/GCP, Linux</li>
+              <li>Projects section with links to GitHub</li>
+              <li>Tailor for each job posting — match their keywords</li>
+              <li>Use Jobscan.co to check ATS compatibility</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <div class="phase-num green">2</div>
+        <div class="phase-title-block">
+          <div class="phase-title">Job Search Strategy</div>
+          <div class="phase-meta"><span>📅 Months 16–17</span><span class="badge badge-green">Apply smart, not just often</span></div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="phase-body">
+        <div class="week-grid">
+          <div class="week-card">
+            <div class="week-label">Target Roles</div>
+            <div class="week-title">Best Entry Points for Your Profile</div>
+            <ul class="task-list">
+              <li class="green">Junior Data Engineer — $75K–$95K remote</li>
+              <li class="green">Security Analyst (SOC Analyst Tier 1) — $65K–$85K</li>
+              <li class="green">Data Analyst with security exposure — $60K–$80K</li>
+              <li class="green">IT Security Specialist — $70K–$90K remote</li>
+              <li class="green">Python Developer (data focus) — $80K–$100K</li>
+            </ul>
+          </div>
+          <div class="week-card">
+            <div class="week-label">Where to Apply</div>
+            <div class="week-title">Best Job Platforms</div>
+            <ul class="task-list">
+              <li class="green">LinkedIn Jobs — filter "Remote", "Entry Level"</li>
+              <li class="green">Indeed, Dice (tech-focused)</li>
+              <li class="green">We Work Remotely, Remote.co</li>
+              <li class="green">USAJobs.gov (Security+ = DoD 8570 approved)</li>
+              <li class="green">Government contractor roles — love Security+</li>
+            </ul>
+            <span class="resource-tag">🎯 Apply to 5–10 roles/week consistently</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <div class="phase-num purple">3</div>
+        <div class="phase-title-block">
+          <div class="phase-title">Interview Preparation</div>
+          <div class="phase-meta"><span>📅 Ongoing from Month 16</span><span class="badge badge-purple">Technical + behavioral</span></div>
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="phase-body">
+        <div class="week-grid">
+          <div class="week-card">
+            <div class="week-label">Technical Interviews</div>
+            <div class="week-title">What to Expect</div>
+            <ul class="task-list">
+              <li class="purple">SQL challenges: window functions, JOIN puzzles</li>
+              <li class="purple">Security scenarios: "You see 10,000 failed logins at 3am — what do you do?"</li>
+              <li class="purple">Python: write a log parser, explain a script</li>
+              <li class="purple">Security concepts: explain SSL/TLS handshake</li>
+              <li class="purple">Practice on HackerRank and StrataScratch</li>
+            </ul>
+          </div>
+          <div class="week-card">
+            <div class="week-label">Behavioral & Culture</div>
+            <div class="week-title">Soft Skills Prep</div>
+            <ul class="task-list">
+              <li class="purple">STAR method: Situation, Task, Action, Result</li>
+              <li class="purple">"Tell me about a project you built" — practice your capstone pitch</li>
+              <li class="purple">"How do you stay current in security?" — your answer: TryHackMe, blogs, certs</li>
+              <li class="purple">Prepare 3–5 questions to ask the interviewer</li>
+            </ul>
+          </div>
+        </div>
+        <div class="milestone purple">🎯 Milestone: First job offer — you've made it.</div>
+      </div>
+    </div>
+
+    <div class="section-divider">After You're Hired — Next Certifications</div>
+
+    <div class="week-grid" style="margin-top:4px">
+      <div class="week-card">
+        <div class="week-label">Security Path</div>
+        <div class="week-title">CEH → OSCP → CISSP</div>
+        <ul class="task-list">
+          <li>CEH: Ethical hacking cert, ~6mo study</li>
+          <li>OSCP: Hands-on pentest cert, gold standard</li>
+          <li>CISSP: Management-level, $120K+ roles</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="week-label">Data Path</div>
+        <div class="week-title">AWS/GCP Professional → Databricks</div>
+        <ul class="task-list">
+          <li>AWS Solutions Architect Associate</li>
+          <li>dbt Certified Analytics Engineer</li>
+          <li>Google Professional Data Engineer</li>
+          <li>Databricks Certified Data Engineer</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ RESOURCES ═══ -->
+  <section class="section" id="tab-resources">
+    <h2>Recommended Resources</h2>
+    <p>Curated tools and courses — prioritizing free and low-cost options.</p>
+
+    <div class="section-divider">Security+ Prep</div>
+    <div class="resource-grid">
+      <div class="resource-card">
+        <h4>Professor Messer's Security+</h4>
+        <p>The best free Security+ video course. Covers all SY0-701 domains with clear explanations. Thousands of people have passed using only this.</p>
+        <span class="cost free">✓ FREE — professormesser.com</span>
+      </div>
+      <div class="resource-card">
+        <h4>Jason Dion Practice Tests</h4>
+        <p>Udemy course with 6 full-length practice exams specifically for SY0-701. Best rated practice tests available.</p>
+        <span class="cost paid">~ $15–20 on Udemy (sale)</span>
+      </div>
+      <div class="resource-card">
+        <h4>TryHackMe</h4>
+        <p>Hands-on labs in a browser. SOC Level 1 and Pre-Security paths align perfectly with Security+ domains.</p>
+        <span class="cost free">✓ Free tier / $14/mo premium</span>
+      </div>
+      <div class="resource-card">
+        <h4>CompTIA CertMaster Learn</h4>
+        <p>Official CompTIA platform. Expensive but authoritative. Use if your employer will reimburse it.</p>
+        <span class="cost paid">~ $300 — official exam prep</span>
+      </div>
+    </div>
+
+    <div class="section-divider">Python & Security Scripting</div>
+    <div class="resource-grid">
+      <div class="resource-card">
+        <h4>Black Hat Python (Book)</h4>
+        <p>Practical book covering Python for security: network tools, sniffers, web hacking, trojans. Directly applicable to your background.</p>
+        <span class="cost paid">~ $45 — No Starch Press</span>
+      </div>
+      <div class="resource-card">
+        <h4>OverTheWire: Bandit</h4>
+        <p>Free war game that teaches Linux command line through real challenges. Excellent for building Linux fluency.</p>
+        <span class="cost free">✓ FREE — overthewire.org</span>
+      </div>
+      <div class="resource-card">
+        <h4>Automate the Boring Stuff</h4>
+        <p>Free online book. Great for solidifying Python automation patterns useful in both security and data engineering.</p>
+        <span class="cost free">✓ FREE online — automatetheboringstuff.com</span>
+      </div>
+    </div>
+
+    <div class="section-divider">Data Engineering</div>
+    <div class="resource-grid">
+      <div class="resource-card">
+        <h4>Mode SQL Tutorial</h4>
+        <p>Free, interactive SQL lessons from basics to advanced window functions. Best free SQL resource available.</p>
+        <span class="cost free">✓ FREE — mode.com/sql-tutorial</span>
+      </div>
+      <div class="resource-card">
+        <h4>dbt Learn</h4>
+        <p>Free official courses from dbt Labs. Covers fundamentals through advanced patterns with real projects.</p>
+        <span class="cost free">✓ FREE — courses.getdbt.com</span>
+      </div>
+      <div class="resource-card">
+        <h4>Fundamentals of Data Engineering (Book)</h4>
+        <p>The definitive book on data engineering concepts. Covers the full lifecycle from ingestion to serving.</p>
+        <span class="cost paid">~ $50 — O'Reilly</span>
+      </div>
+      <div class="resource-card">
+        <h4>AWS Free Tier</h4>
+        <p>12 months of free access to AWS services. S3, EC2, RDS, Lambda — build real projects at no cost.</p>
+        <span class="cost free">✓ FREE — aws.amazon.com/free</span>
+      </div>
+    </div>
+
+    <div class="section-divider">Practice & Interview Prep</div>
+    <div class="resource-grid">
+      <div class="resource-card">
+        <h4>StrataScratch</h4>
+        <p>SQL and Python interview questions from real companies (Airbnb, Lyft, Amazon). Best interview SQL practice.</p>
+        <span class="cost free">✓ Free tier available</span>
+      </div>
+      <div class="resource-card">
+        <h4>HackTheBox</h4>
+        <p>Advanced hands-on security labs. Start after TryHackMe. Great for building a visible security portfolio.</p>
+        <span class="cost free">✓ Free tier / $14/mo VIP</span>
+      </div>
+      <div class="resource-card">
+        <h4>Splunk Free Training</h4>
+        <p>Free courses on Splunk SIEM — a top tool in Security Operations. Certifications available too.</p>
+        <span class="cost free">✓ FREE — splunk.com/training</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TRACKER ═══ -->
+  <section class="section" id="tab-tracker">
+    <h2>Progress Tracker</h2>
+    <p>Click items to mark them complete. Your progress saves in this session.</p>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-top">
+        <span>Overall Progress</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="tracker-section">
+      <div class="tracker-title">Phase 1 — Foundations</div>
+      <div class="checklist" id="checklist-p1">
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>OSI Model & TCP/IP</strong><span>Know all 7 layers and common protocols at each</span></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>Linux CLI Comfortable</strong><span>Navigate, manage files, users, and services in terminal</span></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>Cryptography Concepts</strong><span>Symmetric/Asymmetric, hashing, PKI, TLS handshake</span></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>Python Security Scripts</strong><span>3+ tools on GitHub: port scanner, log parser, crypto tool</span></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>Wireshark Packet Analysis</strong><span>Captured and analyzed real TCP/HTTP traffic</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tracker-section" style="margin-top:24px">
+      <div class="tracker-title">Phase 2 — Security+ SY0-701</div>
+      <div class="checklist" id="checklist-p2">
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>Domain 1: General Concepts (12%)</strong><span>CIA triad, control types, risk terminology</span></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>Domain 2: Threats & Vulnerabilities (22%)</strong><span>Malware, phishing, social engineering, MITRE ATT&CK</span></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>Domain 3: Security Architecture (18%)</strong><span>Cloud security, Zero Trust, IAM, network design</span></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>Domain 4: Security Operations (28%)</strong><span>IR lifecycle, SIEM, log analysis, forensics</span></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>Domain 5: Governance & Oversight (20%)</strong><span>Frameworks, compliance, vendor risk, privacy</span></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>TryHackMe SOC Level 1 Path</strong><span>Hands-on labs completed</span></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>Practice Exams: 85%+ Score</strong><span>Consistently hitting passing threshold</span></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>🏆 Security+ SY0-701 PASSED</strong><span>Added to LinkedIn and resume</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tracker-section" style="margin-top:24px">
+      <div class="tracker-title">Phase 3 — Data Engineering</div>
+      <div class="checklist" id="checklist-p3">
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>SQL Mastery</strong><span>Window functions, CTEs, query optimization, 50+ practice problems</span></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>Cloud Platform (AWS or GCP)</strong><span>IAM, S3/GCS, managed databases, serverless basics</span></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>dbt Project Deployed</strong><span>Models, tests, and docs running against real warehouse</span></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>Airflow Pipeline Running</strong><span>Scheduled DAG that runs and monitors automatically</span></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>Capstone Project Complete</strong><span>End-to-end pipeline on GitHub with README and dashboard</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tracker-section" style="margin-top:24px">
+      <div class="tracker-title">Phase 4 — Career Launch</div>
+      <div class="checklist" id="checklist-p4">
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>LinkedIn Profile Optimized</strong><span>Cert, skills, projects, 500+ connections targeted</span></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>GitHub Portfolio: 5+ Projects</strong><span>Clean repos, pinned, active contribution graph</span></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>Resume ATS-Optimized</strong><span>Tested with Jobscan, tailored to target role</span></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>Applying 5–10 Roles/Week</strong><span>Consistent application cadence started</span></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>Technical Interview Practice</strong><span>SQL challenges, security scenarios, Python walkthroughs</span></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text"><strong>🚀 First Job Offer Received</strong><span>You did it. Negotiate that salary.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  function switchTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function togglePhase(header) {
+    const phase = header.parentElement;
+    phase.classList.toggle('open');
+  }
+
+  function toggleCheck(item) {
+    item.classList.toggle('done');
+    const box = item.querySelector('.check-box');
+    if (item.classList.contains('done')) {
+      box.innerHTML = '✓';
+    } else {
+      box.innerHTML = '';
+    }
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.check-item');
+    const done = document.querySelectorAll('.check-item.done');
+    const pct = Math.round((done.length / all.length) * 100);
+    document.getElementById('progress-pct').textContent = pct + '%';
+    document.getElementById('progress-fill').style.width = pct + '%';
+  }
+</script>
+</body>
+</html>
